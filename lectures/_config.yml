@@ -43,6 +43,10 @@ sphinx:
       jax:
         - "https://jax.quantecon.org/"
         - null
+    # Fetch the inventories on every build: CI restores a cached Sphinx
+    # environment, which would otherwise reuse inventories for 5 days and miss
+    # lectures newly published in the other series.
+    intersphinx_cache_limit: 0
     bibtex_reference_style: author_year
     linkcheck_ignore: ['https://doi.org/10.3982/ECTA8070',
                        'https://doi.org/10.1086/261749',
