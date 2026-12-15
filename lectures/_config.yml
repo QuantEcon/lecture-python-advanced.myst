@@ -31,7 +31,7 @@ latex:
       targetname: quantecon-python-advanced.tex
 
 sphinx:
-  extra_extensions: [sphinx_multitoc_numbering, sphinxext.rediraffe, sphinx_tojupyter, sphinx_exercise, sphinx_togglebutton, sphinx_proof, sphinx.ext.intersphinx]
+  extra_extensions: [sphinx_multitoc_numbering, sphinxext.rediraffe, sphinx_tojupyter, sphinx_exercise, sphinx_togglebutton, sphinx_proof, sphinx.ext.intersphinx, sphinx_reredirects]
   config:
     intersphinx_mapping:
       intro:
@@ -134,6 +134,9 @@ sphinx:
     exercise_style: "solution_follow_exercise"
     rediraffe_redirects:
       index_toc.md: intro.md
+    # Remote Redirects
+    redirects:
+      info_projection: https://python.quantecon.org/info_projection.html
     tojupyter_static_file_path: ["_static"]
     tojupyter_target_html: true
     tojupyter_urlpath: "https://python-advanced.quantecon.org/"
