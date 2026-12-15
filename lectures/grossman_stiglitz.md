@@ -28,7 +28,7 @@ kernelspec:
 
 ## Overview
 
-A market is informationally efficient if, in the words that Grossman and Stiglitz (p. 404) attribute to efficient markets theorists, citing {cite:t}`Fama1970` (p. 383), "at any time prices fully reflect all available information."
+A market is **informationally efficient** if, in the words that Grossman and Stiglitz (p. 404) attribute to efficient markets theorists, citing {cite:t}`Fama1970` (p. 383), "at any time prices fully reflect all available information."
 
 {cite:t}`GrossmanStiglitz1980`, "On the Impossibility of Informationally Efficient Markets," begin with a question and an answer (p. 393):
 
@@ -70,7 +70,7 @@ Relative to Grossman's economy, Grossman and Stiglitz make three changes:
 * information costs $c$ to acquire, and each trader decides whether to buy it, and
 * the supply of the risky asset is random, which keeps the price from revealing all of the information of informed traders.
 
-Grossman and Stiglitz call the randomness of supply noise.
+Grossman and Stiglitz call the randomness of supply **noise**.
 
 The fraction of traders that buy information then becomes an equilibrium outcome, and so does the informativeness of the price.
 
@@ -249,8 +249,6 @@ The weight $\lambda/(a \sigma_\varepsilon^2)$ combines the fraction $\lambda$ of
 
 When $\lambda = 0$, nobody is informed, and market clearing gives $P_0 = (\bar \theta - a \sigma_u^2 x)/R$, which conveys nothing about $\theta$.
 
-{ref}`gs_ex1` asks whether uninformed traders that iterate on their beliefs about the price function would find $P_\lambda$.
-
 ### How informative the price is
 
 Conditional on $\theta$, $w_\lambda$ is normal with mean $\theta$ and variance
@@ -284,7 +282,7 @@ Because $\operatorname{Var} w_\lambda = \sigma_\theta^2 (1 + m)$ and $\operatorn
 
 so $m$ measures how uninformative the price is.
 
-We call $\rho_\theta^2$ the informativeness of the price.
+We call $\rho_\theta^2$ the **informativeness of the price**.
 
 The squared correlation between $\theta$ and $u$ is $n/(1 + n)$, so $n$ measures the quality of the informed traders' information.
 
@@ -308,7 +306,7 @@ By {eq}`gs-noise`, the price of an economy with more informed traders is more in
 
 The result confirms their Conjecture 1 (p. 394): "The more individuals who are informed, the more informative is the price system."
 
-In the language of {doc}`intermediate:information_market_equilibrium`, with $u$ as the unknown state, the price is sufficient for $\theta$ only when it is an invertible function of $\theta$ alone, which happens when $\lambda > 0$ and either $\sigma_x^2 = 0$ or $\sigma_\varepsilon^2 = 0$.
+In the language of {doc}`intermediate:information_market_equilibrium`, with $u$ as the unknown state, the price is sufficient for $\theta$ only when it is an invertible function of $\theta$ alone, which happens when $\lambda > 0$ and $\sigma_x^2 = 0$, and in the limit as $\sigma_\varepsilon^2 \to 0$.
 
 The function `market_outcome` evaluates {eq}`gs-price` and the demands {eq}`gs-informed` and {eq}`gs-uninformed`.
 
@@ -469,7 +467,7 @@ The quadrature agrees with {eq}`gs-gamma`, gives the same ratio for both endowme
 
 ### Equilibrium in the market for information
 
-An overall equilibrium is a pair $(\lambda, P_\lambda)$ at which no trader wants to change its decision.
+An **overall equilibrium** is a pair $(\lambda, P_\lambda)$ at which no trader wants to change its decision.
 
 When $0 < \lambda < 1$, informed and uninformed traders have equal expected utility.
 
@@ -570,7 +568,7 @@ print(f"ρ_θ^2 = 1/(1+m*) = {1 / (1 + m_star):.4f},  1 - κ/n = {1 - kappa(mkt)
 ---
 mystnb:
   figure:
-    caption: The ratio $\gamma(\lambda)$ of expected utilities of informed and uninformed traders in the baseline market
+    caption: Ratio of expected utilities
     name: fig-gs-gamma
 ---
 λ_grid = np.linspace(0.005, 1, 400)
@@ -618,7 +616,7 @@ The offset is exact because $\gamma$ depends on $\lambda$ and $\sigma_x^2$ only 
 ---
 mystnb:
   figure:
-    caption: Equilibrium fraction $\lambda^*$ of informed traders and informativeness $\rho_\theta^2$ of the price, against the variance of supply (left) and the cost of information (right)
+    caption: Equilibrium responses to noise and cost
     name: fig-gs-statics
 ---
 σ_x2_grid = np.linspace(0.001, 2.5, 300)
@@ -701,7 +699,7 @@ Their Theorem 5(b) states that no equilibrium exists if information is perfect, 
 ---
 mystnb:
   figure:
-    caption: The ratio $\gamma(\lambda)$ of expected utilities against the fraction $\lambda$ of informed traders, for four variances of supply $\sigma_x^2$
+    caption: Utility ratio as supply noise vanishes
     name: fig-gs-no-noise
 ---
 fig, ax = plt.subplots(figsize=(8.5, 4.5))
@@ -821,7 +819,7 @@ print(f"variance of trade: simulated {trade.var():.4f},  formula {var:.4f}")
 ---
 mystnb:
   figure:
-    caption: Mean and standard deviation of trade $\lambda^*(X_I - x)$ in equilibrium, against the variance of supply (left) and the quality of information with $\sigma_u^2$ fixed (right)
+    caption: Volume of trade in equilibrium
     name: fig-gs-trade
 ---
 n_grid = np.geomspace(1.02 * kappa(mkt), 1e4, 300)
@@ -1118,16 +1116,16 @@ print(f"λ* = {λ_q:.4f},  μ = {μ:.4f},  bound on s = {2 / (1 - μ):.4f}")
 β_q = equilibrium_β(mkt_q, λ_q)
 for s in [1.0, 0.3, 0.2, 0.1]:
     βp = β_q * (1 + 1e-4 * np.array([1.0, -1.0, 1.0]))
+    distances = []
     for k in range(100):
-        βp_previous = βp
         βp = βp + s * (T(mkt_q, λ_q, βp) - βp)
         if not np.all(np.isfinite(βp)) or βp[1] <= 0:
             print(f"s = {s}: β_θ^p is no longer positive after {k + 1} iterations")
             break
+        distances.append(np.max(np.abs(βp - β_q)))
     else:
-        d99, d100 = (np.max(np.abs(b - β_q)) for b in (βp_previous, βp))
-        print(f"s = {s}: distances from equilibrium at iterations 99 and 100 = "
-              f"{d99:.2e}, {d100:.2e}")
+        print(f"s = {s}: distances from equilibrium at iterations 97 to 100 = "
+              + ", ".join(f"{d:.2e}" for d in distances[-4:]))
 ```
 
 With $s = 1$, $\beta_\theta^p$ turns negative after six iterations.

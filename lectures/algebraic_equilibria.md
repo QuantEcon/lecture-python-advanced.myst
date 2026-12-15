@@ -1041,7 +1041,7 @@ The next figure plots $R^j v_j$ and $j^{3/2} R^j v_j$.
 ---
 mystnb:
   figure:
-    caption: Scaled Taylor coefficients of the equilibrium branch
+    caption: Scaled Taylor coefficients of the branch
     name: fig-ae-decay
 ---
 j = np.arange(10, n_mp)
@@ -1067,8 +1067,6 @@ At $j = 20$, $|v_{20}| = 1.7 \times 10^{-6}$.
 
 In this economy, rapid geometric decay of this kind lets an ARMA process with poles near $z^*$ and $\bar z^*$ approximate the impulse response closely.
 
-The gap $g_j - \rho^j$ derived below also explains the accuracy of Townsend's device in {ref}`ae_ex1`: making $\eta_{t-j}$ public imposes $g_s = \rho^s$ for $s \geq j$, and the errors at $j = 10$ and $j = 20$, $1.6 \times 10^{-4}$ and $1.1 \times 10^{-6}$, have a ratio of about 150, close to the ratio $R^{10} \, 2^{3/2} \approx 166$ that a gap of order $j^{-3/2} R^{-j}$ predicts.
-
 The impulse response of $a_t$ to $\eta_t$ is $g(z) = v(z)/(1 - \rho z)$, which has a pole at $z = \rho^{-1} \approx 1.43$, inside the circle of radius $R$.
 
 At $z = \rho^{-1}$, $\zeta = T(\rho^{-1}) = 0$, so $v(\rho^{-1})$ is one of the roots $0$, $\kappa$, and $1$ of $F(\cdot, 0)$.
@@ -1088,6 +1086,12 @@ for n_ in (20, 40, 80, 140):
 Because $v(\rho^{-1}) = 1$, the function $g(z) - (1 - \rho z)^{-1} = (v(z) - 1)/(1 - \rho z)$ has no pole at $\rho^{-1}$ and is analytic for $|z| < R$.
 
 The aggregate response $g_j$ to an innovation $j$ periods old therefore approaches the full-information response $\rho^j$, and the gap $g_j - \rho^j$ decays like $j^{-3/2} R^{-j}$, faster than $\rho^j$.
+
+This conclusion uses $\rho^{-1} < R$, which holds at these parameter values but not in general.
+
+In the economy with multiple equilibria {ref}`below <ae-multiple>`, where $\rho^{-1} \approx 1.89$, the branch points of all three equilibria lie inside the circle of radius $\rho^{-1}$, so there the gap decays more slowly than $\rho^j$.
+
+The gap $g_j - \rho^j$ also explains the accuracy of Townsend's device in {ref}`ae_ex1`: making $\eta_{t-j}$ public imposes $g_s = \rho^s$ for $s \geq j$, and the errors at $j = 10$ and $j = 20$, $1.6 \times 10^{-4}$ and $1.1 \times 10^{-6}$, have a ratio of about 150, close to the ratio $R^{10} \, 2^{3/2} \approx 166$ that a gap of order $j^{-3/2} R^{-j}$ predicts.
 
 ## The general framework
 
@@ -1346,7 +1350,7 @@ The next figure uses Huo's values $\alpha = 0.8$, $\rho = 0.95$, and $\tau_u = 0
 ---
 mystnb:
   figure:
-    caption: Exogenous-information impulse response and its derivative with respect to the endogenous signal's precision
+    caption: Exogenous-information response and its derivative
     name: fig-ae-compstat
 ---
 def ar2_root(ρ, α, τ_u):
@@ -1530,6 +1534,7 @@ The innovation $\upsilon_t$ is a one-sided distributed lag of current and past $
 
 {doc}`supply_demand_var`, {doc}`hs_invertibility_example`, and {doc}`cons_news` study other economies in which the shocks that agents see differ from the innovations in an econometrician's data.
 
+(ae-multiple)=
 ### Multiple equilibria
 
 As Step 4 explains, each admissible solution of {eq}`ae-endpoints` delivers a distinct candidate equilibrium.
@@ -1586,7 +1591,7 @@ In static models with endogenous information, multiple equilibria differ in how 
 
 Here they also differ in the shape and persistence of impulse responses.
 
-In the low equilibrium, the response declines monotonically.
+In the low equilibrium, the response declines from impact, with no hump.
 
 The middle and high responses both peak one period after the shock; the high response is about three times larger than the middle one and decays faster.
 

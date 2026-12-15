@@ -219,7 +219,7 @@ $$
 P = A_0^p + A_1^p F - A_2^p Z, \qquad A_2^p \text{ nonsingular},
 $$
 
-where the superscript $p$ marks perceived coefficients, and let $\Theta = (A_2^p)^{-1} A_1^p$.
+where the superscript $p$ marks **perceived coefficients**, and let $\Theta = (A_2^p)^{-1} A_1^p$.
 
 An investor that knows $A_0^p$ and $A_2^p$ can transform the price vector into
 
@@ -385,9 +385,9 @@ Averaging $G_{2a}$ over investors gives $\bar \rho K + R Q = A_2^{-1}$, as marke
 
 The demand slope $G_{2a} = \rho_a V_a^{-1}(R I - B_{2a})$ has two parts.
 
-The term $\rho_a R V_a^{-1}$ is the usual substitution effect.
+The term $\rho_a R V_a^{-1}$ is the usual **substitution effect**.
 
-Admati (p. 645) calls the term $\rho_a V_a^{-1} B_{2a}$ that the slope subtracts the "information effect," because it "captures changes in the desirability of an asset due to the change in beliefs about its payoff in response to a change in its (equilibrium) price."
+Admati (p. 645) calls the term $\rho_a V_a^{-1} B_{2a}$ that the slope subtracts the "**information effect**," because it "captures changes in the desirability of an asset due to the change in beliefs about its payoff in response to a change in its (equilibrium) price."
 
 Averaging the two parts over investors splits the slope $A_2^{-1}$ of aggregate demand into a substitution effect $RM$ and an information effect $\bar \rho \, Q U^{-1} A_2^{-1}$, and the equation for $A_2^{-1}$ in {ref}`the section on the fixed point <nre_fixed_point>` states that the slope equals the first minus the second.
 
@@ -640,7 +640,7 @@ Her Proposition 4.1 says yes.
 
 Because $(F_k, P_k)$ are jointly normal, it suffices that $\operatorname{Cov}(F_k, P_k) > 0$.
 
-The covariance matrix $\operatorname{Cov}(F, P)$ equals $A_1 V$, and with $\Psi = Q + \bar \rho \, Q U^{-1} Q$,
+The covariance matrix $\operatorname{Cov}(P, F)$ equals $A_1 V$, and with $\Psi = Q + \bar \rho \, Q U^{-1} Q$,
 
 $$
 A_1 V = \frac{1}{R} (\bar \rho V^{-1} + \Psi)^{-1} \Psi V = \frac{1}{R} \left( V^{-1} + \bar \rho \, V^{-1} \Psi^{-1} V^{-1} \right)^{-1} ,
@@ -680,7 +680,7 @@ Admati (p. 647, n. 20) compares this with Grossman's economy, in which supply is
 
 In the formula for $K$, the uninformed investor's demand slope $\rho_a K$ goes to zero as $u \to 0$.
 
-Admati's example shows that with two assets the signs of $A_1$, $A_2$, $B_{2a}$, $K$, and $G_{2a}$ can reverse, and that $B_{2a}$ can exceed $R$.
+Admati's example shows that with two assets the signs of $A_1$, $A_2$, $B_{2a}$, $K$, and $G_{2a}$ can reverse, and that a diagonal element of $B_{2a}$ can exceed $R$.
 
 In her example $B_{1a} = V_a$ stays positive definite because $S_a = I$, but Admati (p. 645) notes that correlated signal errors can make diagonal elements of $B_{1a}$ negative.
 
@@ -690,8 +690,8 @@ In her example $B_{1a} = V_a$ stays positive definite because $S_a = I$, but Adm
 Admati's example has two risky assets, $S_a = I$ for every investor, $\bar \rho = R = 1$, and
 
 $$
-V = \begin{pmatrix} 1 & 5 \\ 5 & 26 \end{pmatrix}, \qquad
-U = \begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix} .
+V = \begin{bmatrix} 1 & 5 \\ 5 & 26 \end{bmatrix}, \qquad
+U = \begin{bmatrix} 5 & 3 \\ 3 & 2 \end{bmatrix} .
 $$
 
 Payoffs are highly correlated, with correlation $5/\sqrt{26} \approx 0.98$, and so are supplies, with correlation $3/\sqrt{10} \approx 0.95$.
@@ -788,7 +788,7 @@ In {numref}`fig-nre-scatter`, simulated draws of $P_1$ and $F_1$ are positively 
 ---
 mystnb:
   figure:
-    caption: Simulated payoffs $F_1$ and prices $P_1$ of asset 1 in Admati's example, with the simple regression line of $P_1$ on $F_1$ and a line with slope $(A_1)_{11}$
+    caption: Payoffs and prices of asset 1
     name: fig-nre-scatter
 ---
 rng = np.random.default_rng(42)
@@ -819,11 +819,13 @@ print(f"standard deviation of P_1: {P_sim[:, 0].std():.3f}")
 
 We hold $V$ and the variances of supplies at their values in the example and vary the correlation of supplies.
 
+{numref}`fig-nre-correlation` plots three coefficients for an investor with $S_a = I$ and $\rho_a = 1$, where $D_{a2}$ is the investor's demand for asset 2, and the dashed line marks the example's correlation $3/\sqrt{10}$.
+
 ```{code-cell} ipython3
 ---
 mystnb:
   figure:
-    caption: Coefficients $(A_1)_{11}$, $(B_{2a})_{11}$, and $-(G_{2a})_{22}$ for an investor with $S_a = I$ and $\rho_a = 1$, in economies that differ from Admati's example only in the correlation of supplies; $D_{a2}$ is the investor's demand for asset 2, and the dashed line marks the example's correlation $3/\sqrt{10}$
+    caption: Anomalies and the correlation of supplies
     name: fig-nre-correlation
 ---
 def supply_matrix(r, u1=5.0, u2=2.0):
@@ -847,11 +849,11 @@ fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
 series = [(a11, r'$\partial P_1 / \partial F_1 = (A_1)_{11}$'),
           (b11, r'$\partial E_a F_1 / \partial P_1 = (B_{2a})_{11}$'),
           (dD2_dP2, r'$\partial D_{a2} / \partial P_2 = -(G_{2a})_{22}$')]
-for ax, (y, title) in zip(axes, series):
+for ax, (y, label) in zip(axes, series):
     ax.plot(r_grid, y, lw=2)
     ax.axhline(0, color='k', lw=0.8)
     ax.axvline(r_ex, color='gray', ls='--', lw=1)
-    ax.set_title(title)
+    ax.set_ylabel(label)
     ax.set_xlabel('correlation of supplies')
 plt.tight_layout()
 plt.show()
@@ -883,8 +885,8 @@ Admati (p. 648) asks how much noise is needed to avoid that outcome with many as
 Her known-supply example has two assets with
 
 $$
-Q = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}, \qquad
-V = \begin{pmatrix} 3 & 4 \\ 4 & 9 \end{pmatrix},
+Q = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}, \qquad
+V = \begin{bmatrix} 3 & 4 \\ 4 & 9 \end{bmatrix},
 $$
 
 $\operatorname{Var}(Z_2) = 3$, and a known supply $Z_1 = \bar Z_1$.
@@ -909,8 +911,8 @@ for u1 in [1e-2, 1e-10]:
 The limits agree with Admati's (p. 648),
 
 $$
-A_1 = \begin{pmatrix} .96 & .023 \\ .112 & .93 \end{pmatrix}, \qquad
-A_2 = \begin{pmatrix} .36 & -.11 \\ -.07 & .33 \end{pmatrix},
+A_1 = \begin{bmatrix} .96 & .023 \\ .112 & .93 \end{bmatrix}, \qquad
+A_2 = \begin{bmatrix} .36 & -.11 \\ -.07 & .33 \end{bmatrix},
 $$
 
 and both prices depend on $Z_2$.
@@ -1153,23 +1155,24 @@ The relaxation algorithm has multipliers $1 + \lambda(\mu - 1)$ for each eigenva
 
 ```{code-cell} ipython3
 def iterate(λ, steps=200, size=1e-3, seed=0):
-    "Distances from the equilibrium after the last two of `steps` relaxation steps."
+    "Steps taken and last two distances from equilibrium; stops if A2 is singular."
     rng = np.random.default_rng(seed)
     x = x_star + size * rng.normal(size=len(x_star))
-    distances = []
-    for _ in range(steps):
+    distances = [np.max(np.abs(x - x_star))]
+    for step in range(steps):
         if np.linalg.cond(from_vector(x, 2)[2]) > 1e8:      # stop if A2 is numerically singular
-            return np.inf, np.inf
+            return step, distances[-2], distances[-1]
         x = x + λ * (T_vec(x) - x)
         distances.append(np.max(np.abs(x - x_star)))
-    return distances[-2], distances[-1]
+    return steps, distances[-2], distances[-1]
 
 μ_max = np.max(np.linalg.eigvals(ex_1.ρ_bar * ex_1.Q @ inv(ex_1.U)).real)
 print(f"bound on λ: {2 / (1 + μ_max):.4f}")
 for λ in [1.0, 0.3, 0.25, 0.2, 0.1]:
-    d199, d200 = iterate(λ)
-    print(f"λ = {λ}:  distances from equilibrium after 199 and 200 steps = "
-          f"{d199:.2e}, {d200:.2e}")
+    k, d_prev, d_last = iterate(λ)
+    note = "" if k == 200 else ",  stopped: A2 numerically singular"
+    print(f"λ = {λ}:  distances from equilibrium after {k - 1} and {k} steps = "
+          f"{d_prev:.2e}, {d_last:.2e}{note}")
 ```
 
 With $\lambda = 1$, $A_2^{-1}$ grows without bound, so $A_2$ approaches a singular matrix and the perceived price function leaves the class {eq}`nre-price`.
@@ -1293,7 +1296,7 @@ Return to the economy of {ref}`the section on known supplies <nre_known>`, in wh
 1. Admati (p. 649, n. 24) states that an investor with $S_a = Q^{-1}$ does not use the first coordinate of its signal.
    Verify this, and verify that an investor with $S_a = Q$ uses both coordinates.
 1. Admati (p. 650, n. 26) states that if every $S_a$ is diagonal and the supply of the first asset is known, the price of the first asset reveals its payoff and every investor ignores the first coordinate of its signal.
-   Verify this for an economy with $V = \begin{pmatrix} 1 & 0.6 \\ 0.6 & 2 \end{pmatrix}$, identical investors with $\rho_a = 1$ and $S_a = \operatorname{diag}(0.5, 2)$, and $\operatorname{Var}(Z_2) = 1.5$.
+   Verify this for an economy with $V = \begin{bmatrix} 1 & 0.6 \\ 0.6 & 2 \end{bmatrix}$, identical investors with $\rho_a = 1$ and $S_a = \operatorname{diag}(0.5, 2)$, and $\operatorname{Var}(Z_2) = 1.5$.
 1. Explain why prices reveal $F_1$ whenever $Z_1$ is known and every $S_a$ is diagonal, and why in the known-supply example some investors' signal errors must therefore be correlated across assets.
 ```
 
@@ -1368,7 +1371,7 @@ Correlated errors also make the first coordinate of a signal informative about t
     With a general $R$, the same argument gives $c'P = c'F/R$.
 
 [^section5]: Admati's printed $G_{1a}$ equals $Q^{-1}$, so her coefficients are those of an investor with $S_a = Q$ and $\rho_a = 1$; identical investors with $\rho_a = 1$ would instead have $S_a = Q^{-1}$, the case of {ref}`nre_ex3`.
-    She reports $B_{1a} = \begin{pmatrix} .02 & -.11 \\ -.07 & .12 \end{pmatrix}$, $B_{2a} = \begin{pmatrix} .96 & .04 \\ .10 & .89 \end{pmatrix}$, and $V_a = \begin{pmatrix} .02 & -.06 \\ -.06 & .18 \end{pmatrix}$.
+    She reports $B_{1a} = \begin{bmatrix} .02 & -.11 \\ -.07 & .12 \end{bmatrix}$, $B_{2a} = \begin{bmatrix} .96 & .04 \\ .10 & .89 \end{bmatrix}$, and $V_a = \begin{bmatrix} .02 & -.06 \\ -.06 & .18 \end{bmatrix}$.
     Our $B_{1a}$ agrees with hers in three of four elements, and our $B_{2a}$ and $V_a$ differ from hers.
     Her $V_a$ is the one for an investor with $S_a = Q^{-1}$, and her $B_{1a}$ and $B_{2a}$ match neither that investor nor the investor with $S_a = Q$.
     In the limit $u_1 \to 0$ every investor's $V_a$ is proportional to $(1, -3)'(1, -3)$, so the second row of any $B_{1a} = V_a S_a^{-1}$ is $-3$ times its first row; her printed $B_{1a}$ fails this, so it is the $B_{1a}$ of no investor, and with $-.04$ in place of $-.11$ it equals ours.
@@ -1381,7 +1384,7 @@ Correlated errors also make the first coordinate of a signal informative about t
     Because $\operatorname{Cov}(F, Y_a) = V$, $\operatorname{Var}(Y_a) = V + S_a$, and $\operatorname{Cov}(P, Y_a) = A_1^p V$, the normal equations for the coefficients $B_{1a}$ and $B_{2a}$ on $Y_a$ and $P$ include $B_{1a} (V + S_a) + B_{2a} A_1^p V = V$.
     The conditional covariance matrix is $V_a = V - B_{1a} V - B_{2a} A_1^p V$, and substituting the normal equation gives $V_a = B_{1a} S_a$.
 
-[^anomalies]: For example, take $V$ from Admati's example, $U = \operatorname{diag}(0.1, 5)$, $\bar \rho = R = 1$, and identical investors with $\rho_a = 1$ and $S_a = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, so that $Q = S_a^{-1}$ is not diagonal.
+[^anomalies]: For example, take $V$ from Admati's example, $U = \operatorname{diag}(0.1, 5)$, $\bar \rho = R = 1$, and identical investors with $\rho_a = 1$ and $S_a = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$, so that $Q = S_a^{-1}$ is not diagonal.
     Then $(A_1)_{11} = -0.133$, $(A_2)_{11} = -0.050$, $(B_{2a})_{11} = -0.165$, and $(G_{2a})_{22} = -0.910$.
 
 [^nomeans]: Admati reports no values of $\bar \rho$, $R$, or the means.

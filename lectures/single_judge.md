@@ -300,7 +300,7 @@ $$
 \bar E_t^1[\theta_t] = \frac{\phi}{1 - (1 - \phi) \rho L} \theta_t, \qquad \phi = 1 - \frac{\lambda}{\rho} ,
 $$
 
-where $\phi$ is the steady-state Kalman gain and $(1 - \phi)\rho = \lambda$.
+where $\phi$ is the steady-state Kalman gain in the updating form of the filter and $(1 - \phi)\rho = \lambda$, so the gain $K$ of the innovations form above is $K = \rho - \lambda = \rho \phi$.
 
 Agent $i$'s own forecast applies the same filter to its signal, $E_{it}[\theta_t] = \phi \, x_{it} / (1 - \lambda L)$.
 
@@ -404,7 +404,7 @@ The next figure plots $\theta_t$, $y_t$, and the first four orders of higher-ord
 ---
 mystnb:
   figure:
-    caption: Impulse responses of higher-order expectations and of the aggregate action
+    caption: Responses of higher-order expectations
     name: fig-sj-hoe
 ---
 T = 31
@@ -660,7 +660,7 @@ The aggregate action is then the average forecast of Muth forecasters whose priv
 ---
 mystnb:
   figure:
-    caption: Aggregate responses for several degrees of strategic complementarity
+    caption: Aggregate responses and strategic complementarity
     name: fig-sj-inertia
 ---
 fig, ax = plt.subplots(figsize=(8, 4.5))
@@ -713,7 +713,7 @@ There, deviations of individual outcomes from cross-sectional means contain no i
 
 Huo and Pedroni also apply the single-judge solution to
 
-* comparative statics: for the best response {eq}`sj-br`, the variance of $y_t$ and its covariance with $\theta_t$ fall as $\alpha$ rises, and $\operatorname{var}(y_t) \leq \operatorname{var}(\bar E_t^1[\theta_t])$ when $\alpha > 0$, because $y_t = \int \tilde E_{it}[\theta_t] \, di$ is the average forecast from signals that grow noisier as $\alpha$ rises (Proposition 6),
+* comparative statics: for the best response {eq}`sj-br`, the variance of $y_t$ and its covariance with $\theta_t$ fall as $\alpha$ rises, and $\operatorname{Var}(y_t) \leq \operatorname{Var}(\bar E_t^1[\theta_t])$ when $\alpha > 0$, because $y_t = \int \tilde E_{it}[\theta_t] \, di$ is the average forecast from signals that grow noisier as $\alpha$ rises (Proposition 6),
 * best responses with independent values, $y_{it} = \gamma E_{it}[\theta_{it}] + \alpha E_{it}[y_t]$, whose equilibrium Proposition 3 characterizes; when $\gamma = 1 - \alpha$ and agents observe their own $\theta_{it}$, the aggregate action is $y_t = (1 - \alpha)\theta_t + \alpha \tilde E_t[\theta_t]$ (their eq. 21), where $\tilde E_t[\theta_t]$ is the average modified forecast of the aggregate fundamental, so incomplete information attenuates general-equilibrium effects (Proposition 6),
 * agents who choose several actions with a matrix of complementarities, where the strategy is a combination of single-agent forecasts with different modified signals (Proposition 4),
 * network games with heterogeneous payoffs and information, where equilibrium actions are weighted averages of forecasts of the fundamental from different modified signals (Theorem 2); in a ring network, one poorly informed agent dampens the responses of all others, a pattern that they compare to the "tyranny of the least informed", and
